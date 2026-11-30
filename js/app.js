@@ -250,7 +250,8 @@ async function loadScene(scene) {
   scene.task = (async () => {
     const {id, stage} = scene;
     try {
-      const module = await import('./video.js');
+      // Tensiones 2D/3D son mapas y curva, sin modelo: no van en vídeo.
+      const module = await import(id === 'tfm-tensiones' ? './v2-tfm.js' : './video.js');
       scene.engine = await module.create(stage, {id, ui, lang, tema, reduced, json, css, fmt});
       stage.querySelector('.loading').remove();
       stage.dataset.ready = 'true';
