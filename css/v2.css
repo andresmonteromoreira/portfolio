@@ -378,7 +378,7 @@
 .btn{display:inline-block;font:500 .74rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:11px 18px;border:1px solid var(--rule-strong);background:var(--bg);color:var(--ink);transition:background .2s,color .2s,border-color .2s}
 .btn:hover{background:var(--ink);color:var(--bg)}.btn-main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .projects{padding:64px 0 88px;background:var(--panel);border-top:1px solid var(--rule-strong);scroll-margin-top:52px}
-.projects>.wrap>h2{font-size:clamp(1.9rem,3.4vw,3rem);margin-bottom:28px}
+.projects>.wrap>h2,.history>.wrap>h2{font-size:clamp(1.9rem,3.4vw,3rem);margin-bottom:28px}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .pcard{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--ink);text-decoration:none;color:var(--ink);transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
 .pcard:hover,.pcard:focus-visible{transform:translateY(-6px);box-shadow:0 18px 36px -18px rgba(0,0,0,.35);border-top-color:var(--accent)}
@@ -418,3 +418,22 @@ button.btn{cursor:pointer}
 .stage .scene-video.blend{object-fit:contain;mix-blend-mode:multiply}
 .tf-3dstage .tf-3dvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .tf-3dstage:has(.tf-3dvideo){height:auto;aspect-ratio:5/3;border:0;max-width:1000px;width:100%;justify-self:center}
+
+/* Portada y retrato */
+.head-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,26%);gap:6%;align-items:center}
+.intro.home .head-layout h1{font-size:clamp(36px,4.35vw,64px);margin:14px 0}
+.intro.home .head-layout .bio>p:not(.actions){max-width:70ch;line-height:1.5;margin:10px 0}
+.portrait{aspect-ratio:4/5;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(140deg,#374347,#1a2024);color:#e5e3db;font:300 clamp(54px,8vw,130px) var(--f-head);letter-spacing:-.08em}
+.portrait img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 35%}
+.portrait [hidden]{display:none}
+.home+.projects{padding:32px 0 52px}
+.pgrid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pgrid.four .pcard h3{font-size:1.22rem}
+.pgrid.four .pcard-body{padding:14px}
+.intro.home.history{padding:14px 0 55px}
+@media(max-width:1100px){.pgrid.four{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.head-layout{display:block;position:relative}.portrait{position:absolute;width:19%;top:0;right:0;font-size:9vw}.head-layout .kicker,.intro.home .head-layout h1{max-width:76%}.intro.home .head-layout h1{font-size:clamp(29px,7vw,39px)}.intro.home .head-layout .bio>p:not(.actions){font-size:1rem}.intro.home{padding-bottom:26px}.pgrid.four{grid-template-columns:1fr}.head-layout .btn{min-height:44px}.pgrid.four .pcard-img{aspect-ratio:16/9}}
+
+@media(max-width:480px){.nav .wrap:has(li:nth-child(4)) .who{display:none}.nav .wrap:has(li:nth-child(4)){gap:4px;justify-content:space-between}.nav .wrap:has(li:nth-child(4)) ol{margin:0}.nav .wrap:has(li:nth-child(4)) li a{font-size:.59rem;padding:6px 2px}}
+
+.intro.home.history{padding-top:32px}

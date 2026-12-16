@@ -91,7 +91,7 @@ const TEXT = {
     jawCam: 'Leva con muesca', notchNote: 'retenida por el retén', trip: 'disparo',
     jawCamX: 0, safetyShort: 'Seguridad', workShort: 'Trabajo', openLines: ['Mordazas', 'abiertas'], closedLines: ['Mordazas', 'cerradas'], blockedLines: ['Con carga no', 'se reabren'],
     steps: ['Diseño', 'Revisión con el director', 'Planos', 'Pedido de piezas', 'Comprobación de\npiezas recibidas', 'Montaje', 'Discusión con\noperarios del taller', 'Pruebas', 'Conclusiones'],
-    loop: 'Ciclo de diseño', loopSub: 'repetido en unas nueve versiones', next: 'siguiente versión', versions: 'Versiones'
+    loop: 'Ciclo de diseño', loopSub: 'repetido en nueve prototipos', next: 'siguiente versión', versions: 'Versiones'
   },
   en: {
     cable: 'Safety rope Ø 8.3', roller: 'Nylon roller', spring: 'Spring', presser: 'Pressure arm',
@@ -113,7 +113,7 @@ const TEXT = {
     jawCam: 'Notched cam', notchNote: 'held by the catch', trip: 'trip',
     jawCamX: 0, safetyShort: 'Safety', workShort: 'Working', openLines: ['Jaws', 'open'], closedLines: ['Jaws', 'closed'], blockedLines: ['Under load', 'they stay shut'],
     steps: ['Design', 'Review with project lead', 'Drawings', 'Parts order', 'Incoming parts\ninspection', 'Assembly', 'Feedback from\nworkshop staff', 'Testing', 'Conclusions'],
-    loop: 'Design loop', loopSub: 'repeated over about nine versions', next: 'next version', versions: 'Versions'
+    loop: 'Design loop', loopSub: 'repeated over nine prototypes', next: 'next version', versions: 'Versions'
   }
 };
 

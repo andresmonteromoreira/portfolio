@@ -1,0 +1,84 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Maquinaria hidromecánica · Andrés Montero Moreira</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1d2124;background:#ecece8;font:17px/1.53 "Segoe UI",sans-serif}main,nav{width:min(1150px,90%);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #989a95}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,.mono,nav{font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}.mono{color:#785217}button{background:none;color:inherit;border:0;padding:10px;cursor:pointer}button[aria-pressed=true]{color:white;background:#785217}h1,h2,h3{font-weight:550;letter-spacing:-.043em;line-height:1.04;margin:16px 0}h1{font-size:clamp(39px,5vw,71px)}h2{font-size:clamp(30px,3.8vw,52px)}h3{font-size:25px}p{max-width:60ch}header,.row,.tiles{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;padding:46px 0}section{border-top:1px solid #aeb1ae;padding:42px 0}figure{margin:0;min-width:0}img,video{width:100%;display:block;object-fit:cover}video{background:#242727;object-fit:contain;max-height:560px}figcaption{font-size:14px;color:#535d60;margin-top:8px}.hero{height:clamp(320px,36vw,500px);object-position:50% 49%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair>*{height:clamp(235px,36vw,490px)}.row{padding:28px 0}.tiles{grid-template-columns:repeat(3,1fr);align-items:start;padding:24px 0;gap:20px}.tiles img{aspect-ratio:1/1;object-position:50% 47%}.band{background:#222a2e;color:#f6f6f1;padding:30px 5%;margin-top:24px}.band .mono{color:#ebc786}footer{display:flex;justify-content:space-between;padding:34px 0;border-top:1px solid #aaa}html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none}
+@media(max-width:740px){header,.row,.tiles{grid-template-columns:1fr;gap:18px;padding:20px 0}section{padding:28px 0}.hero{height:285px}.tiles img{aspect-ratio:1.3}body{font-size:16px}.pair>*{height:69vw}footer{font-size:14px}nav{font-size:11px}}
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:start}
+.media-grid video{aspect-ratio:4/3}
+.technical-views img{aspect-ratio:4/3;object-fit:cover;background:#f4f4f0}
+.technical-cad{object-position:center 42%}
+.technical-drawing{object-position:center 40%}
+.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.two img{aspect-ratio:16/10}
+@media(max-width:740px){.media-grid,.tiles.two{grid-template-columns:1fr}}
+</style>
+<nav><a id="back" href="portada-es.html#proyectos">← Andrés Montero</a><div><button onclick="setLang('es')">ES</button><button onclick="setLang('en')">EN</button></div></nav>
+<main>
+<header>
+  <div>
+    <p class="mono">04 · Coutex–Sorigué · 2024–2025</p>
+    <h1><span lang="es">Maquinaria hidromecánica</span><span lang="en">Hydromechanical equipment</span></h1>
+    <p><span lang="es">Diseñé y adapté equipos para depuradoras y presas. Trabajé en la integración de maquinaria de extracción de fangos, un desarenador y desengrasador para EDAR, un detector de posición para una compuerta, una reja de desbaste y la motorización de compuertas.</span><span lang="en">I designed and adapted equipment for wastewater treatment plants and dams. My projects included integrating sludge extraction equipment, modelling a grit and grease removal unit, and working on a gate position detector, a bar screen and dam gate drives.</span></p>
+  </div>
+  <figure><img class="hero" src="modelo.jpg" alt="Modelo 3D de la EDAR del Besòs"></figure>
+</header>
+
+<section class="besos">
+  <p class="mono"><span lang="es">EDAR del Besòs</span><span lang="en">Besòs wastewater treatment plant</span></p>
+  <h2><span lang="es">Reconstrucción 3D de la sala</span><span lang="en">3D modelling of the existing plant room</span></h2>
+  <p><span lang="es">Reconstruí la sala en 3D a partir de la nube de puntos. El modelo incluía la estructura, los equipos y el trazado de las tuberías existentes. Con esa base pude comprobar los accesos, el espacio disponible y las interferencias antes de definir la nueva implantación.</span><span lang="en">I used the point cloud to build a 3D model of the room, including the structure, the existing equipment and the pipework routes. The model let me check access, available space and clashes before laying out the new equipment.</span></p>
+  <div class="media-grid">
+    <figure>
+      <video controls playsinline preload="none" poster="nube.jpg" src="nube.mp4" aria-label="Nube de puntos / Point cloud"></video>
+      <figcaption><span lang="es">Nube de puntos de la sala existente.</span><span lang="en">Point cloud of the existing plant room.</span></figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="none" poster="modelo.jpg" src="modelo.mp4" aria-label="Implantación en CAD / CAD layout"></video>
+      <figcaption><span lang="es">Modelo de implantación con la nueva maquinaria y las tuberías.</span><span lang="en">Plant room model with the new machinery and pipework.</span></figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <div>
+      <h3><span lang="es">Rediseño de los equipos de extracción de fangos</span><span lang="en">Redesign of the sludge extraction equipment</span></h3>
+      <p><span lang="es">Rediseñé los equipos de extracción de fangos para que sus componentes pudieran fabricarse por separado y ensamblarse después dentro de la sala. El espacio de montaje y el acceso condicionaron la disposición de los conjuntos.</span><span lang="en">I redesigned the sludge extraction equipment so that its components could be manufactured separately and assembled inside the room. Access and the space available for assembly shaped the equipment layout.</span></p>
+      <h3><span lang="es">Trazado de las nuevas tuberías</span><span lang="en">New pipework layout</span></h3>
+      <p><span lang="es">El proyecto incluyó el diseño del nuevo trazado de tuberías, integrado en el modelo 3D para comprobar cómo encajaba con los equipos y las instalaciones existentes.</span><span lang="en">The project included a new pipework layout. We integrated it into the 3D model to check how it would fit around the equipment and existing services.</span></p>
+    </div>
+    <figure>
+      <div class="pair">
+        <video controls playsinline preload="none" poster="planta.jpg" src="planta.mp4" aria-label="Sala existente / Existing plant room"></video>
+        <img loading="lazy" src="equipo.webp" alt="Equipos y tuberías existentes">
+      </div>
+      <figcaption><span lang="es">Equipos y conexiones existentes en la sala antes de la intervención.</span><span lang="en">Existing equipment and connections before the redesign.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="desarenador">
+  <h2><span lang="es">Desarenador y desengrasador para EDAR</span><span lang="en">Grit and grease removal unit for a wastewater treatment plant</span></h2>
+  <p><span lang="es">El equipo forma parte del pretratamiento de aguas residuales. Las arenas sedimentan en el fondo, donde se recogen mediante rasquetas. Las grasas y los flotantes se retiran en superficie.</span><span lang="en">The unit is part of the wastewater pretreatment stage. Grit settles to the bottom, where scrapers collect it. Grease and floating material are removed at the surface.</span></p>
+  <p><span lang="es">Modelé en SolidWorks el conjunto circular, incluido el puente de soporte, el accionamiento central y la estructura sumergida que soporta las rasquetas de fondo. En el plano de conjunto se aprecia cómo el motorreductor transmite el giro al eje vertical y cómo se une este a la estructura de barrido.</span><span lang="en">I modelled the circular assembly in SolidWorks, including the support bridge, central drive and submerged frame that carries the bottom scrapers. The assembly drawing shows how the geared motor drives the vertical shaft and how the shaft connects to the scraper frame.</span></p>
+  <div class="media-grid technical-views">
+    <figure>
+      <img class="technical-cad" loading="lazy" src="desarenador-cad.jpg" alt="Vista isométrica del conjunto circular / Isometric view of the circular assembly">
+      <figcaption><span lang="es">Modelo 3D del conjunto circular con el puente, el accionamiento central y las rasquetas.</span><span lang="en">3D assembly showing the bridge, central drive and scrapers.</span></figcaption>
+    </figure>
+    <figure>
+      <img class="technical-drawing" loading="lazy" src="desarenador-plano.jpg" alt="Plano de conjunto con secciones y detalles / Assembly drawing with sections and details">
+      <figcaption><span lang="es">Plano de conjunto con una sección del accionamiento y detalles de unión.</span><span lang="en">Assembly drawing with a section through the drive and connection details.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="xerta"><span class="mono">Xerta</span><h2><span lang="es">Detector de posición de una compuerta</span><span lang="en">Gate position detector</span></h2>
+<p><span lang="es">Una vez instalada la compuerta de Xerta, surgió la necesidad de indicar en un cuadro de control si estaba abierta, cerrada o en una posición intermedia. Las dimensiones de la compuerta y el gran caudal del canal dificultaban el montaje y el ajuste del sistema de detección.</span><span lang="en">Once the gate at Xerta was installed, the control panel needed to indicate whether the gate was open, closed or somewhere in between. The size of the gate and the high flow in the channel made the detection system difficult to fit and adjust.</span></p>
+<p><span lang="es">Diseñé un sistema regulable en obra con tres sensores inductivos. Una tabla de verdad relacionaba la combinación de señales de los sensores con los tres estados que mostraba el cuadro.</span><span lang="en">I designed an on-site adjustable system with three inductive proximity sensors. A truth table mapped the combination of sensor signals to the three states shown on the control panel.</span></p>
+<div class="tiles"><figure><img loading="lazy" src="accionamiento.webp" alt="Xerta · 01"><figcaption><span lang="es">Vista de conjunto</span><span lang="en">Overall assembly</span></figcaption></figure><figure><img loading="lazy" src="detector.webp" alt="Xerta · 02"><figcaption><span lang="es">Detalle de la unión</span><span lang="en">Connection detail</span></figcaption></figure><figure><img loading="lazy" src="detalle.webp" alt="Xerta · 03"><figcaption><span lang="es">Posición junto al accionamiento</span><span lang="en">Position beside the actuator</span></figcaption></figure></div></section>
+<section>
+  <h2><span lang="es">Otros equipos</span><span lang="en">Other equipment</span></h2>
+  <div class="tiles two">
+    <figure><img loading="lazy" src="reja.webp" alt="Reja de desbaste / Bar screen"><figcaption><span lang="es">Reja de desbaste para retener sólidos en el pretratamiento de aguas residuales.</span><span lang="en">Bar screen for removing solids during wastewater pretreatment.</span></figcaption></figure>
+    <figure><img loading="lazy" src="presa.webp" alt="Compuertas de presa / Dam gates"><figcaption><span lang="es">Motorización de compuertas para una presa.</span><span lang="en">Drive system for reservoir gates.</span></figcaption></figure>
+  </div>
+</section>
+<footer><span>Andrés Montero Moreira</span><a href="#"><span lang="es">Volver arriba</span><span lang="en">Back to top</span> ↑</a></footer></main>
+<script>function setLang(l){document.documentElement.lang=l;document.title=(l==="en"?"Hydromechanical equipment":"Maquinaria hidromecánica")+" · Andrés Montero Moreira";document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===l.toUpperCase()));document.querySelector('#back').href=location.protocol==='file:'?'portada-'+l+'.html#proyectos':new URL((location.hostname.endsWith('.github.io')?'../':'../index_C.html')+'?lang='+l+'#proyectos',location.href).href}setLang(new URLSearchParams(location.search).get('lang')==='en'?'en':'es')</script></html>

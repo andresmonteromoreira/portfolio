@@ -1,7 +1,7 @@
 import { lineChart, heatmap } from './graficos.js';
 
 const MOSTRAR_CONFIDENCIAL = false;
-const IDS = ['anticaidas', 'reductor', 'tfm'];
+const IDS = ['anticaidas', 'tfm', 'reductor'];
 const SCENES = {
   plataforma: 'plataforma', evolucion: 'anticaidas', 'giro-dispositivo': 'anticaidas',
   principio: 'anticaidas', 'reductor-inferior': 'reductor', 'reductor-superior': 'reductor',
@@ -61,11 +61,11 @@ function projectCard(p) {
 function cvLinks() {
   return ['ES', 'EN'].map(code => '<a class="btn" href="cv/Andres_Montero_CV_' + code + '.pdf" download>' + esc(code === 'ES' ? ui.cvEs : ui.cvEn) + ' ↓</a>').join('');
 }
-const contactButton = () => '<button type="button" class="btn" data-contact aria-expanded="false">' + esc(ui.email) + '</button>';
-function contactPanel() {
+function contactLinks() {
   const mail = esc(intro.contacto.correo);
-  return '<div class="contact-panel" hidden><a class="contact-mail" href="mailto:' + mail + '">' + mail + '</a><button type="button" data-copy>' + esc(ui.copy) +
-    '</button><a href="https://' + esc(intro.contacto.linkedin) + '">LinkedIn</a></div>';
+  const linkedin = esc(intro.contacto.linkedin);
+  return `<div class="contact-panel"><a class="contact-mail" href="mailto:${mail}">${mail}</a>
+    <a class="btn" href="https://${linkedin}">LinkedIn</a></div>`;
 }
 
 function introSection() {
@@ -73,15 +73,12 @@ function introSection() {
   const study = intro.estudios.items.map(item => '<li><h4>' + esc(item.titulo) + '</h4><span class="mono muted">' + esc(item.lugar) + '</span>' + para(item.texto) + '</li>').join('');
   const work = intro.experiencia.items.map(item => '<li><div class="job-head"><h4>' + esc(item.empresa) + '</h4><span class="mono muted">' + esc(item.fecha) + ' · ' + esc(item.lugar) +
     '</span></div>' + para(item.texto) + '</li>').join('');
-  return '<header class="intro home" id="inicio"><div class="wrap grid"><p class="kicker mono">' + esc(ui.tag) + ' · ' + esc(intro.contacto.ciudad) +
-    '</p><h1>' + esc(intro.nombre) + '</h1><p class="tit">' + esc(intro.titular) + '</p><div class="bio">' +
-    intro.bio.map(para).join('') + '<p class="actions"><a class="btn btn-main" href="#proyectos">' + esc(ui.seeProjects) + ' ↓</a>' +
-    cvLinks() + contactButton() + '</p>' + contactPanel() + '</div>' +
-    '<div class="tools"><dl>' + tools + '</dl></div>' +
-    '<div class="profile"><section class="p-study"><h2>' + esc(intro.estudios.titulo) + '</h2><ul class="p-list">' + study + '</ul></section>' +
-    '<section class="p-work"><h2>' + esc(intro.experiencia.titulo) + '</h2>' + para(intro.experiencia.texto) + '<ul class="p-list">' + work + '</ul></section></div>' +
-    '</div></header><section class="projects" id="proyectos"><div class="wrap"><h2>' + esc(ui.kicker) + '</h2><div class="pgrid">' +
-    projects.map(projectCard).join('') + '</div></div></section>';
+  const en = lang === 'en';
+  const extra = `<a class="pcard" href="coutex/index.html?lang=${lang}"><div class="pcard-img"><img style="object-fit:cover" src="coutex/modelo.jpg" alt="Coutex"></div><div class="pcard-body"><p class="pcard-meta mono"><span>04</span><span>Barcelona · 2024–2025</span></p><h3>${en?'Hydromechanical equipment':'Maquinaria hidromecánica'}</h3><p>${en?'Plant room modelling, sludge extraction equipment and dam gate mechanisms.':'Reconstrucción de la sala del Besòs, equipos de extracción de fangos y mecanismos de compuertas.'}</p><ul class="chips"><li>CAD 3D</li><li>${en?'Point cloud':'Nube de puntos'}</li></ul><span class="pcard-go mono">${esc(ui.see)} →</span></div></a>`;
+  return `<header class="intro home" id="inicio"><div class="wrap head-layout"><div><p class="kicker mono">${esc(ui.tag)} · Barcelona</p><h1>${esc(intro.nombre)}</h1><p class="tit">${esc(intro.titular)}</p><div class="bio">${intro.bio.map(para).join('')}<p class="actions"><a class="btn btn-main" href="#proyectos">${esc(ui.seeProjects)} ↓</a>${cvLinks()}</p>${contactLinks()}</div></div>
+  <div class="portrait"><span aria-hidden="true">AM</span><img hidden alt="Andrés Montero Moreira"></div></div></header>
+  <section class="projects" id="proyectos"><div class="wrap"><h2>${esc(ui.kicker)}</h2><div class="pgrid four">${projects.map(projectCard).join('')}${extra}</div></div></section>
+  <section class="intro home history" aria-labelledby="history-title"><div class="wrap"><h2 id="history-title">${en?'Experience and education':'Experiencia y formación'}</h2><div class="profile"><section class="p-work"><h2>${esc(intro.experiencia.titulo)}</h2>${para(intro.experiencia.texto)}<ul class="p-list">${work}</ul></section><section class="p-study"><h2>${esc(intro.estudios.titulo)}</h2><ul class="p-list">${study}</ul></section></div><div class="tools"><dl>${tools}</dl></div></div></section>`;
 }
 
 // Al final de cada proyecto: pasar a otro o volver a la portada.
@@ -145,6 +142,7 @@ function project(p) {
 const nav = document.querySelector('.nav');
 nav.setAttribute('aria-label', ui.nav);
 document.querySelector('#nav-list').innerHTML = projects.map(p => '<li><a href="#' + p.id + '">' + esc(ui.index[p.id]) + '</a></li>').join('');
+document.querySelector('#nav-list').insertAdjacentHTML('beforeend', '<li><a href="coutex/index.html?lang=' + lang + '">Coutex</a></li>');
 const language = document.createElement('div');
 language.className = 'language';
 language.setAttribute('aria-label', ui.lang);
@@ -172,23 +170,16 @@ document.body.dataset.view = active ? 'project' : 'home';
 document.querySelector('#app').innerHTML = (active
     ? '<div class="backbar"><div class="wrap"><a href="#proyectos">← ' + esc(ui.all) + '</a></div></div>' + project(active) + pager(active)
     : introSection()) +
-  '<footer class="contact" id="contacto"><div class="wrap"><h2>' + esc(ui.contact) + '</h2><p class="actions">' + contactButton() + cvLinks() + '</p>' + contactPanel() + '<div class="row"><span>' +
+  '<footer class="contact" id="contacto"><div class="wrap"><h2>' + esc(ui.contact) + '</h2><p class="actions">' + cvLinks() + '</p>' + contactLinks() + '<div class="row"><span>' +
   esc(intro.contacto.ciudad) + '</span><a href="' + (active ? '#' + active.id : '#inicio') + '" data-top>' +
   esc(ui.top) + '</a></div></div></footer>';
-for (const button of document.querySelectorAll('[data-contact]')) {
-  button.onclick = () => {
-    const panel = button.closest('.actions').nextElementSibling;
-    panel.hidden = !panel.hidden;
-    button.setAttribute('aria-expanded', String(!panel.hidden));
-  };
-}
-for (const button of document.querySelectorAll('[data-copy]')) {
-  button.onclick = async () => {
-    try { await navigator.clipboard.writeText(intro.contacto.correo); }
-    catch { getSelection().selectAllChildren(button.previousElementSibling); return; }
-    button.textContent = ui.copied;
-    setTimeout(() => { button.textContent = ui.copy; }, 1800);
-  };
+const portrait = document.querySelector('.portrait img');
+if (portrait) {
+  portrait.onload = () => { portrait.hidden = false; portrait.previousElementSibling.hidden = true; };
+  // El monograma se mantiene mientras no exista el retrato.
+  const probe = new Image();
+  probe.onload = () => { portrait.src = probe.src; };
+  probe.src = 'img/portadas/andres.jpg';
 }
 const modal = document.createElement('dialog');
 modal.className = 'plan-modal';
